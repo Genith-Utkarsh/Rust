@@ -1,26 +1,34 @@
 use std::{cmp::Ordering, io};
 
 fn main() {
-   println!("Number guessing game");
+    // random number
+    let random_number = rand::random_range(1..=100);
 
-   let secret_number = rand::random_range(1..=100);
-   println!("Secret number {secret_number}");
+    loop {
+    let mut guess = String::new();
+    println!("Please guess a number (1-100) : ");
+    io::stdin().read_line(&mut guess).expect("Cant read the guess");    // apends , not overwrites
 
-   println!("Please guess a number (between 1 to 100) : ");
+    // parse
+    let guess : u32 = match guess.trim().parse() {    // shadowing
+        Ok(num) => num,
+        Err(_) => {
+            print!("Please enter valid number");
+            continue;
+        }
+    };
 
-   let mut guess = String::new();
-    
-   io::stdin().read_line(&mut guess).expect("Failed to read user input");
+    // handle all the possibilites
+    match guess.cmp(&random_number) {
+        Ordering::Equal => {
+            println!("You guessed it correct !!");
+            break;
+        },
+        Ordering::Greater => println!("Too big"),
+        Ordering::Less => println!("Too small")
+    };
 
-   let guess : u32 = guess.trim().parse().expect("Failed to parse");
-
-   println!("You guess {guess}");
-
-   match guess.cmp(&secret_number) {
-       Ordering::Equal => println!("You won"),
-       Ordering::Less => println!("Too less"),
-       Ordering::Greater => println!("Too big")
-   }
+    }
 
 
 }
