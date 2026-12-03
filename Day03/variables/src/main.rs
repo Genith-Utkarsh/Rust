@@ -19,7 +19,7 @@ fn main() {
 
     const ONE_HOUR : u32 = 60 * 60 ;
     const X : u32 = 3;
-    cont TIME : u32 = X * ONE_HOUR ;    // X's value mustnot be dynamic
+    const TIME : u32 = X * ONE_HOUR ;    // X's value mustnot be dynamic
 
 
 
