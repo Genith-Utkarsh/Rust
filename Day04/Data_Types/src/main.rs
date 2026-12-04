@@ -35,7 +35,47 @@ fn main() {
 
 
     // 2) floating
+    // f32     f64
+
+    let add_a = 5/2;   // 2.5 --> 2 (whater after decimal will get removed);
+    let add_a = 5_f32 / 2_f32   // 2.5
+
+
+    // 3) boolean
+    let bool_a : bool = true;
+
+
+    // 4) character --> utf8,  single qoute and single character
+    let ch = 'U';
+
+
+    // 5) tuple 
+    // fixed
+    let some_tup = (100, true, lol);
+
+    let (x, y, z) = some_tup ;  // destructuring
+    println!("0th value is {some_tup.0}");
+    println!("1st value is {some_tup.1}");
+    println!("2nd value is {some_tup.2}");
+
+    let some_a :() = ()  // unit    
+
+
+    // 6) array 
+    // --> elements should be same type
+    // --> size is fixed
+
+    let some_array : [i32; 5] = [1, 2, 3, 4, 5];
+    let some_array : [i32; 5] = [10; 5];  // -> [10, 10, 10, 10, 10]
+                                          //
     
+    // accessing elements 
+    let array_a = some_array[0];
+    println!("0th element of array is {array_a}");
+
+    // if your accessing something out of range --> compilation error
+    //  or  runtime error --> rust will panic  --> rust doesnot return any garbage value
+
 
 }
 
