@@ -1,6 +1,6 @@
 use std::{io};
 
-#[derive(debug)]
+#[derive(Debug)]
 struct Wallet {             // wallet
     username : String,
     wallet_id : String,
@@ -12,10 +12,11 @@ struct Wallet {             // wallet
 
 impl Wallet {
     fn create_wallet(id: &mut u64) -> Self {
-        id += 1;
-        Wallet {
-            username : "phantom_{id}",
-            wallet_id : "{id}",
+        *id += 1;
+    
+        Self {              // learn --> String and string is different
+            username : String::from("phantom_bank_{id}"),
+            wallet_id : String::from("{id}") ,
             balance : 1000,
             active_status : true
         }
@@ -31,7 +32,7 @@ impl Wallet {
     }
 
     fn withdraw(&mut self, amount : u64) {
-        if amount < self.balance {
+        if amount > self.balance {
             println!("Insufficient balance : {}", self.balance);    
         } else {
             self.balance -= amount;
@@ -41,7 +42,7 @@ impl Wallet {
     }
 
     fn transfer(&mut self , other : &mut Self, amount : u64) {
-        if amount < self.balance {
+        if amount > self.balance {
             println!("Insufficient balance : {}", self.balance);
         } else {
             self.balance -= amount;
@@ -80,12 +81,12 @@ fn main() {
        //
 
         // two sample wallets :
-        let mut  wallet_1  = Wallet.create_wallet(&mut wallet_id) ;
-        let mut my_wallet : Wallet ;   // <-- User owned wallet
+        let mut  wallet_1  = Wallet::create_wallet(&mut wallet_id) ;
+        let mut my_wallet ;   // <-- User owned wallet
         
         match user_option.trim() {
             "1" => {
-                my_wallet = Wallet.create_wallet(&mut wallet_id);
+                my_wallet = Wallet::create_wallet(&mut wallet_id);
             },
             "2" => {
                 my_wallet.display_wallet_details();
@@ -114,13 +115,13 @@ fn main() {
                 break;
             },
             
-            "_" => println!("Please enter valid option") , 
+            _ => println!("Please enter valid option") , 
        }
         
     }
 }
 
-fn give_amount() -> usize {
+fn give_amount() -> u64 {
     let mut  amount = String::new();
     io::stdin().read_line(&mut amount).expect("cant able to read line");
 
@@ -131,5 +132,5 @@ fn give_amount() -> usize {
         }
     };
 
-    amount
+    amount.try_into().unwrap()
 }
