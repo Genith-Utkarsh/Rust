@@ -1,0 +1,1 @@
+/home/nyxeos/solana/rust/Day13/auth_service/target/debug/libauth_service.rlib: /home/nyxeos/solana/rust/Day13/auth_service/src/auth_utiles.rs /home/nyxeos/solana/rust/Day13/auth_service/src/database.rs /home/nyxeos/solana/rust/Day13/auth_service/src/lib.rs
