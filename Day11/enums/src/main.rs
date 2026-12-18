@@ -9,8 +9,7 @@ enum IpAddrKind {
 //    None,                   using namespace , directly call -->   Some(1)   <-- example
 //}
 
-
-enum Message {       // Possible types of message but only one can used at a time
+enum Message {       // Possible varients of message but only one can used at a time
     Quit,
     Move { x : i32 , y : i32 },        // like structs
     Write(String),                     // like normal 
@@ -19,7 +18,7 @@ enum Message {       // Possible types of message but only one can used at a tim
 
 // if we define above using structs we might have to define using 4 different structs
 // and all of it will be of DIFFERENT TYPE 
-// here in ENUM  they are posssible ways under type and has SAME TYPE
+// here in ENUM  they are posssible varients under type and has SAME TYPE
 impl Message {
     fn call(&self) {               // we can also define structs on Enums also
         // -- logic ---

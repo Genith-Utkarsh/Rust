@@ -15,8 +15,8 @@ impl Wallet {
         *id += 1;
     
         Self {              // learn --> String and string is different
-            username : String::from("phantom_bank_{id}"),
-            wallet_id : String::from("{id}") ,
+            username : format!("phantom_bank_{id}"),
+            wallet_id : format!("{id}") ,
             balance : 1000,
             active_status : true
         }
