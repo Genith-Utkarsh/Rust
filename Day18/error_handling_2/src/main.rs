@@ -1,5 +1,5 @@
 use core::error;
-use std::fs::File;
+use std::{fs::File, io::{self, Read}};
 
 fn main() {
    // Result<T,E> { OK(T), Err(E)}       -- it is enum 
@@ -40,3 +40,10 @@ fn divide(x:i32 , y:i32) -> Result<i32, String> {
 
     Ok(x/y)
 }
+
+fn read_username() -> Result<String, io::Error> {
+    let mut username_file = File::open("hello.txt")?;   // ? means if error comes it will 
+    let mut username = String::new();                   // return error automatically
+    username_file.read_to_string(&mut username)?;
+    Ok(username)
+}    
