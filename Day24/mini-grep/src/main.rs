@@ -1,4 +1,7 @@
+use std::error::Error;
+use std::fs::TryLockError::Error;
 use std::{env, fs};
+use std::process; 
 
 fn main() {
     // user arguments --> string filename
@@ -9,15 +12,28 @@ fn main() {
     println!("{:?}", args);    
 
     // param1 --> query     param2 --> file name 
-    let config = Config::new(&args);
+    let config = Config::new(&args).unwrap_or_else(| err | {
+        println!("problem parsing arguments {}", err);
+        process::exit(1);
+    });
     println!("query = {} and filename = {}", config.query, config.filename);
 
-    // reading the contents from the file 
-    let contents = fs::read_to_string(config.filename).expect("Something went wrong while reading the file");
+    if let Err(e)  = run(config) {
+        println!("application error : {}", e);
+        process::exit(1);
+    }
+   
+}
+
+fn run(config : Config) -> Result<(), Box<dyn Error>> {
+     // reading the contents from the file 
+    let contents = fs::read_to_string(config.filename)?;    // return error automatically
                   // --> contents in strings , also returns Result 
                   // if file doesnot exit --> Error , otherwise --> Content in string fmt 
-    println!("Content : {contents}");
+    println!("Content : {contents}"); 
+    Ok(())
 }
+
 
 struct Config {
     query : String ,
@@ -25,10 +41,14 @@ struct Config {
 }
 
 impl Config {
-    fn new(args : &[String]) -> Config {
+    fn new(args : &[String]) -> Result<Config, &str> {
+        if args.len() < 3 {
+            return Err("not enough arguments passed..");
+        }
         let query = args[1].clone();
         let filename = args[2].clone();
-        Config { query, filename }
+
+        Ok(Config { query, filename })
     }
 }
 
